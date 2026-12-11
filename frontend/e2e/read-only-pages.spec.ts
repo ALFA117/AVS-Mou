@@ -42,7 +42,9 @@ test.describe("read-only pages (no wallet required)", () => {
 
   test("deals list filters by status without a full reload", async ({ page }) => {
     await page.goto("/deals");
-    await page.getByRole("button", { name: "Open", exact: true }).click();
+    // The filter has read "Open for bids" since the copy pass that split
+    // open-for-bids from awaiting-reveal (lib/i18n.ts deals.filterOpen).
+    await page.getByRole("button", { name: "Open for bids", exact: true }).click();
     await expect(page).toHaveURL(/status=open/);
   });
 
