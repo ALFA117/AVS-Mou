@@ -124,16 +124,19 @@ export function WalletConnectButton() {
 
       <AnimatePresence>
         {open && (
+          // Below `sm` the trigger is a 44px icon, so the menu (anchored to its
+          // right edge) is capped to the room on its left and the address wraps
+          // instead of running off the screen; from `sm` up nothing changes.
           <motion.div
             initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: -4 }}
             animate={reduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: -4 }}
             transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
             role="menu"
-            className="absolute right-0 top-full z-50 mt-2 min-w-56 overflow-hidden rounded-md border border-border bg-surface-elevated p-1 shadow-lg"
+            className="absolute right-0 top-full z-50 mt-2 min-w-56 overflow-hidden rounded-md border border-border bg-surface-elevated p-1 shadow-lg max-sm:max-w-[calc(100vw-5rem)]"
           >
             {connected && publicKey && (
-              <p className="truncate px-3 py-2 font-mono text-xs text-muted-foreground">
+              <p className="break-all px-3 py-2 font-mono text-xs text-muted-foreground sm:truncate">
                 {publicKey.toBase58()}
               </p>
             )}

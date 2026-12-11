@@ -21,7 +21,11 @@ export default function VaultScene({ full, reduce }: { full: boolean; reduce: bo
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const mobile = window.matchMedia("(max-width: 767px)").matches;
+    const narrowMq = window.matchMedia("(max-width: 767px)");
+    // `mobile` fija el presupuesto (partículas, detalle, antialias) al montar;
+    // la posición, el tamaño y la opacidad siguen al ancho actual en resize().
+    const mobile = narrowMq.matches;
+    let small = mobile;
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !mobile });
@@ -40,7 +44,7 @@ export default function VaultScene({ full, reduce }: { full: boolean; reduce: bo
       document.documentElement.classList.contains("dark") ||
       (!document.documentElement.classList.contains("light") && window.matchMedia("(prefers-color-scheme: dark)").matches);
     // En claro y en celular la bóveda se atenúa: no debe competir con el título.
-    const strengthFor = () => (full ? 1 : 0.5) * (isDark() ? 1 : 0.55) * (mobile ? 0.6 : 1);
+    const strengthFor = () => (full ? 1 : 0.5) * (isDark() ? 1 : 0.55) * (small ? 0.6 : 1);
     const strength = strengthFor();
 
     const shellGeo = new THREE.IcosahedronGeometry(1.5, mobile ? 1 : 2);
@@ -76,10 +80,21 @@ export default function VaultScene({ full, reduce }: { full: boolean; reduce: bo
       const h = canvas.clientHeight;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
+      const wasSmall = small;
+      small = narrowMq.matches;
       // En escritorio la bóveda vive a la derecha del contenido; en celular, arriba y más chica.
-      group.position.set(mobile ? 1.1 : w > 1100 ? 3.6 : 2.6, mobile ? 2.5 : 0.4, 0);
-      group.scale.setScalar(mobile ? 0.6 : 1);
+      group.position.set(small ? 1.1 : w > 1100 ? 3.6 : 2.6, small ? 2.5 : 0.4, 0);
+      group.scale.setScalar(small ? 0.6 : 1);
+      if (small !== wasSmall) {
+        const k = strengthFor();
+        shellMat.opacity = 0.32 * k;
+        coreMat.opacity = 0.7 * k;
+        ptsMat.opacity = 0.65 * k;
+      }
       camera.updateProjectionMatrix();
+      // setSize borra el lienzo; sin animación nadie vuelve a pintar, así que
+      // con movimiento reducido se dibuja aquí el cuadro fijo (también al rotar).
+      if (reduce) renderer.render(scene, camera);
     };
     resize();
     window.addEventListener("resize", resize);
@@ -130,8 +145,8 @@ export default function VaultScene({ full, reduce }: { full: boolean; reduce: bo
       if (!document.hidden && !reduce) raf = requestAnimationFrame(frame);
     };
 
-    if (reduce) renderer.render(scene, camera);
-    else {
+    // Con movimiento reducido el cuadro fijo ya se pintó en resize().
+    if (!reduce) {
       raf = requestAnimationFrame(frame);
       document.addEventListener("visibilitychange", onVis);
     }
