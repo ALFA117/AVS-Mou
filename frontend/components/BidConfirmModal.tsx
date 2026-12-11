@@ -29,7 +29,7 @@ export function BidConfirmModal({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.15 }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
     >
       <motion.div
         ref={dialogRef}
@@ -39,11 +39,11 @@ export function BidConfirmModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="bid-confirm-title"
-        className="w-full max-w-sm rounded-xl border border-border bg-surface-elevated p-6 shadow-[4px_4px_0_0_var(--border-strong)]"
+        className="w-full max-w-sm rounded-xl border border-border bg-surface-elevated p-6 shadow-lg"
       >
         <h3
           id="bid-confirm-title"
-          className="flex items-center gap-2 font-heading text-lg font-normal tracking-tight text-card-foreground"
+          className="flex items-center gap-2 font-heading text-lg font-light tracking-tight text-card-foreground"
         >
           <Lock className="h-4 w-4 text-primary" strokeWidth={2} />
           {t("bidConfirmModal.title")}
@@ -66,7 +66,7 @@ export function BidConfirmModal({
             onClick={onCancel}
             whileTap={{ scale: 0.96 }}
             transition={{ type: "spring", stiffness: 400, damping: 20 }}
-            className="cursor-pointer rounded-md border border-border px-4 min-h-11 py-2 text-sm font-medium text-foreground transition-colors duration-200 hover:bg-muted"
+            className="cursor-pointer rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors duration-200 hover:bg-muted"
           >
             {t("common.cancel")}
           </motion.button>
@@ -75,7 +75,7 @@ export function BidConfirmModal({
             onClick={onConfirm}
             whileTap={{ scale: 0.96 }}
             transition={{ type: "spring", stiffness: 400, damping: 20 }}
-            className="cursor-pointer avs-glow-primary rounded-md bg-primary px-4 min-h-11 py-2 text-sm font-medium text-primary-foreground transition-colors duration-200 hover:bg-primary-deep"
+            className="cursor-pointer avs-glow-primary rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors duration-200 hover:opacity-90"
           >
             {t("bidConfirmModal.confirm")}
           </motion.button>

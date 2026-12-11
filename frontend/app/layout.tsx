@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { WalletContextProvider } from "@/components/providers/WalletContextProvider";
@@ -7,29 +7,24 @@ import { LanguageProvider } from "@/lib/LanguageContext";
 import { NavBar } from "@/components/NavBar";
 import { Footer } from "@/components/Footer";
 import { SkipLink } from "@/components/SkipLink";
+import { AmbientBackground } from "@/components/AmbientBackground";
 
-// Type system (rediseno-pro): Newsreader — a text serif with real optical
-// sizes — for display titles, the way term sheets and placement memos are
-// set; IBM Plex Sans for interface copy; IBM Plex Mono for amounts,
-// addresses and deal ids.
-const display = Newsreader({
-  subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-const sans = IBM_Plex_Sans({
+// Font system per the Stripe DESIGN.md reference (VoltAgent/awesome-design-md):
+// one family (Inter, the documented open-source substitute for the
+// proprietary Sohne) carrying both display and body — weight 300 for
+// headings with negative tracking (see globals.css), regular weights for
+// body copy. JetBrains Mono is kept, narrowly, for wallet addresses/hashes
+// where true monospace alignment helps; money/numeric values use Inter's
+// own tabular-nums feature instead, per the reference's own guidance.
+const inter = Inter({
   subsets: ["latin"],
   variable: "--font-body",
-  weight: ["400", "500", "600"],
-  display: "swap",
+  weight: ["300", "400", "500", "600"],
 });
-const mono = IBM_Plex_Mono({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
   weight: ["400", "500"],
-  display: "swap",
 });
 
 const TITLE = "AVS — Anonymous Venture Syndicate";
@@ -38,8 +33,8 @@ const DESCRIPTION =
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8f6f1" },
-    { media: "(prefers-color-scheme: dark)", color: "#121016" },
+    { media: "(prefers-color-scheme: light)", color: "#533afd" },
+    { media: "(prefers-color-scheme: dark)", color: "#665efd" },
   ],
 };
 
@@ -72,9 +67,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${display.variable} ${sans.variable} ${mono.variable} antialiased`}>
+      <body className={`${inter.variable} ${jetbrainsMono.variable} antialiased`}>
         <LanguageProvider>
           <WalletContextProvider>
+            <AmbientBackground />
             <SkipLink />
             <NavBar />
             {/* Every page's own root element is already a <main> — this id

@@ -157,27 +157,20 @@ export function VoteCard({ milestone, onVoted }: { milestone: Milestone; onVoted
   return (
     <div className="avs-elevate relative overflow-hidden rounded-xl border border-border bg-card p-5">
       <SuccessFlash trigger={status.kind === "success"} />
-      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-        <h3 className="flex min-w-0 items-center gap-2.5 text-base font-medium text-card-foreground">
+      <div className="flex items-center justify-between">
+        <h3 className="flex items-center gap-2.5 font-heading font-light tracking-tight text-card-foreground">
           <span className="avs-icon-badge h-8 w-8">
             <VoteIcon className="h-4 w-4 text-primary" strokeWidth={2} />
           </span>
           {t("voteCard.milestone", { id: milestone.milestoneId })}
         </h3>
-        <span className="whitespace-nowrap text-sm">
-          <Countdown deadlineTs={milestone.deadlineTs} />
-        </span>
+        <Countdown deadlineTs={milestone.deadlineTs} />
       </div>
-      <p className="mt-3 text-sm text-muted-foreground">
-        {t("voteCard.rewardPool")}:{" "}
-        <span className="font-mono-avs font-medium text-foreground">
-          {formatTokenAmount(milestone.rewardPool, 9)} SOL
-        </span>
+      <p className="mt-2 font-mono-avs text-sm text-muted-foreground">
+        {t("voteCard.rewardPool", { amount: formatTokenAmount(milestone.rewardPool, 9) })}
       </p>
-      <p className="mt-1 text-sm text-muted-foreground">
-        {milestone.voterCount === 1
-          ? t("voteCard.sealedNoticeOne")
-          : t("voteCard.sealedNotice", { count: milestone.voterCount })}
+      <p className="mt-1 text-xs text-muted-foreground">
+        {t("voteCard.sealedNotice", { count: milestone.voterCount })}
       </p>
       {milestone.status !== "open" ? (
         <p className="mt-4 flex items-center gap-1.5 text-sm text-muted-foreground">
@@ -203,7 +196,7 @@ export function VoteCard({ milestone, onVoted }: { milestone: Milestone; onVoted
             onClick={() => setPendingChoice("yes")}
             whileTap={!submitting ? { scale: 0.96 } : undefined}
             transition={{ type: "spring", stiffness: 400, damping: 20 }}
-            className="flex-1 cursor-pointer rounded-md bg-green-600 px-4 min-h-11 py-2 text-sm font-medium text-white transition-colors duration-200 hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex-1 cursor-pointer rounded-full bg-green-600 px-4 py-2 text-sm font-medium text-white transition-colors duration-200 hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {submitting ? t("voteCard.submitting") : t("voteCard.voteYes")}
           </motion.button>
@@ -212,7 +205,7 @@ export function VoteCard({ milestone, onVoted }: { milestone: Milestone; onVoted
             onClick={() => setPendingChoice("no")}
             whileTap={!submitting ? { scale: 0.96 } : undefined}
             transition={{ type: "spring", stiffness: 400, damping: 20 }}
-            className="flex-1 cursor-pointer rounded-md bg-red-600 px-4 min-h-11 py-2 text-sm font-medium text-white transition-colors duration-200 hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex-1 cursor-pointer rounded-full bg-red-600 px-4 py-2 text-sm font-medium text-white transition-colors duration-200 hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {submitting ? t("voteCard.submitting") : t("voteCard.voteNo")}
           </motion.button>
