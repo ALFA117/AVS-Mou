@@ -25,6 +25,12 @@ export function WalletConnectButton() {
   const pendingConnect = useRef(false);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  // Wallet extensions register through Wallet Standard before React hydrates,
+  // so the client's first render can see wallets the server never did. Render
+  // the server's markup (the "get a wallet" link) until mounted, or React
+  // throws hydration errors #418/#423 whenever a wallet is already installed.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     if (pendingConnect.current && wallet && !connected && !connecting) {
@@ -56,7 +62,7 @@ export function WalletConnectButton() {
     setOpen(false);
   }
 
-  if (wallets.length === 0 && !connected) {
+  if ((!mounted || wallets.length === 0) && !connected) {
     // No Wallet Standard wallet in this browser: say so plainly and point to
     // an install page instead of a truncated, non-interactive label.
     return (
@@ -85,17 +91,24 @@ export function WalletConnectButton() {
         aria-expanded={open}
         whileTap={!connecting ? { scale: 0.96 } : undefined}
         transition={{ type: "spring", stiffness: 400, damping: 20 }}
+        // Below `sm` the trigger collapses to a 44px wallet icon (same as the
+        // "get a wallet" link above) — the label/address alone pushed the
+        // header 40–90px past a 360–390px phone. The full address is still
+        // the first line of the menu; from `sm` up it looks exactly as before.
         className={
           connected && publicKey
-            ? "flex cursor-pointer items-center gap-1 rounded-full border border-border px-3 py-1.5 text-sm font-medium text-foreground transition-colors duration-200 hover:bg-muted"
-            : "flex cursor-pointer items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground transition-colors duration-200 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+            ? "flex h-11 min-w-11 cursor-pointer items-center justify-center gap-1 rounded-full border border-border px-2.5 text-sm font-medium text-foreground transition-colors duration-200 hover:bg-muted sm:h-auto sm:px-3 sm:py-1.5"
+            : "flex h-11 min-w-11 cursor-pointer items-center justify-center gap-1 rounded-full bg-primary px-2.5 text-sm font-medium text-primary-foreground transition-colors duration-200 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 sm:h-auto sm:px-3 sm:py-1.5"
         }
       >
-        {connected && publicKey
-          ? shortenAddress(publicKey.toBase58())
-          : connecting
-            ? t("walletConnect.connecting")
-            : t("walletConnect.connect")}
+        <span className="sr-only sm:not-sr-only">
+          {connected && publicKey
+            ? shortenAddress(publicKey.toBase58())
+            : connecting
+              ? t("walletConnect.connecting")
+              : t("walletConnect.connect")}
+        </span>
+        {!connecting && <WalletIcon className="h-4 w-4 sm:hidden" strokeWidth={2} aria-hidden="true" />}
         {connecting ? (
           <motion.span
             animate={reduceMotion ? undefined : { rotate: 360 }}
@@ -105,7 +118,7 @@ export function WalletConnectButton() {
             <Loader2 className="h-3.5 w-3.5" strokeWidth={2} />
           </motion.span>
         ) : (
-          <ChevronDown className="h-3.5 w-3.5" strokeWidth={2} />
+          <ChevronDown className="hidden h-3.5 w-3.5 sm:block" strokeWidth={2} />
         )}
       </motion.button>
 

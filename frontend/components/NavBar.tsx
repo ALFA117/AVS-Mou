@@ -34,7 +34,11 @@ export function NavBar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
+      {/* Under 380px the full row (brand + devnet badge + 4 44px controls) is
+          ~13px wider than the viewport; trimming the side padding and the gap
+          between the icon controls keeps every control and its touch target
+          without a horizontal scroll on 360px phones. */}
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3 max-[379px]:px-3 sm:px-6">
         <Link
           href="/"
           className="flex items-center gap-2 font-heading text-lg font-medium tracking-tight text-foreground"
@@ -82,7 +86,7 @@ export function NavBar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 max-[379px]:gap-0">
           <LanguageToggle />
           <ThemeToggle />
           <WalletConnectButton />
