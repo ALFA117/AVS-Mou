@@ -6,7 +6,7 @@
 
 ### Sealed-bid venture syndicates on Solana. Bid or vote in secret — everyone reveals at once.
 
-[![Live demo](https://img.shields.io/badge/Live_demo-avs--mou.vercel.app-4b2a85?style=for-the-badge&logo=vercel&logoColor=white)](https://avs-mou.vercel.app)
+[![Live demo](https://img.shields.io/badge/Live_demo-avs--mou.vercel.app-533afd?style=for-the-badge&logo=vercel&logoColor=white)](https://avs-mou.vercel.app)
 [![Solana Devnet](https://img.shields.io/badge/Solana-Devnet-9945FF?style=for-the-badge&logo=solana&logoColor=white)](https://avs-mou.vercel.app/status)
 [![Solana Blitz V7](https://img.shields.io/badge/Solana_Blitz_V7-Collaboration_Track-c79a2e?style=for-the-badge)](#-hackathon)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=for-the-badge)](LICENSE)
@@ -22,7 +22,7 @@
 
 <br/>
 
-<img src="docs/img/hero.jpg" alt="AVS on a laptop (landing page with an illustrative term sheet) and on a phone (a live deal on Devnet)" width="100%" />
+<img src="docs/img/hero.jpg" alt="AVS on a laptop (landing page with the 3D sealed vault) and on a phone (a live deal on Devnet)" width="100%" />
 
 **[▶ Open the app](https://avs-mou.vercel.app)** · **[Browse deals](https://avs-mou.vercel.app/deals)** · **[How it works](#-how-it-works)** · **[Quick start for judges](docs/QUICKSTART.md)**
 
@@ -53,7 +53,7 @@ AVS lets **startups post investment deals** and **angel investors place sealed b
 ## ✨ Features
 
 <div align="center">
-<img src="docs/img/tres.jpg" alt="Three phones: the landing page, a live deal with its terms and the sealed-bid panel, and the milestone votes page" width="100%" />
+<img src="docs/img/tres.jpg" alt="Three phones: the landing page, a live deal with its terms and the connect-wallet prompt for sealed bids, and the milestone votes page" width="100%" />
 <br/><sub>Mobile: landing · a live deal on Devnet · sealed milestone votes.</sub>
 </div>
 
